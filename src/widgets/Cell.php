@@ -449,7 +449,7 @@ JS
                         'aria-label' => \Yii::t('widgets', 'Delete Widget'),
                         'data' => [
                             'method' => 'delete',
-                            'confirm' => \Yii::t('widgets', 'Are you sure to delete this translation?'),
+                            'confirm' => \Yii::t('widgets', 'Are you sure to delete this widget?'),
                             'pjax' => '0',
                             'params' => [
                                 'returnUrl' => Url::to('')
