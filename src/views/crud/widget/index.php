@@ -150,7 +150,7 @@ $actionColumnTemplateString = '<div class="action-buttons">'.$actionColumnTempla
                     'contentOptions' => ['nowrap' => 'nowrap'],
                     'filter'=> \hrzg\widget\models\crud\WidgetContent::optsStatus(),
                     'value' => function($model) {
-                        if (empty($model->status)) {
+                        if ($model->status === null) {
                             return null;
                         }
                         return $model::optsStatus()[$model->status] ?? null;

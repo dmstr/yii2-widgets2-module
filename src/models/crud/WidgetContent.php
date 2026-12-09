@@ -281,7 +281,9 @@ class WidgetContent extends BaseWidget
 
     public function getFrontendRoute()
     {
-        $mapping = \Yii::$app->controller->module->frontendRouteMap[$this->route] ?? false;
+        $mapping = $this->route !== null
+            ? (\Yii::$app->controller->module->frontendRouteMap[$this->route] ?? false)
+            : false;
         if ($mapping) {
             // init params
             $route = null;
