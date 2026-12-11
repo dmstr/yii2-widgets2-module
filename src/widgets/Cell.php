@@ -175,7 +175,14 @@ class Cell extends Widget implements ContextMenuItemsInterface
     protected function queryWidgets()
     {
         $cache = \Yii::$app->cache;
-        $cacheKey = Json::encode([self::class, \Yii::$app->language, \Yii::$app->requestedRoute, \Yii::$app->request->get($this->requestParam), $this->id]);
+        $cacheKey = Json::encode([
+            self::class,
+            \Yii::$app->language,
+            $this->route,
+            $this->getActionRoute(),
+            \Yii::$app->request->get($this->requestParam),
+            $this->id,
+        ]);
 
         $data = $cache->get($cacheKey);
 
@@ -205,7 +212,7 @@ class Cell extends Widget implements ContextMenuItemsInterface
         }
         $data = $query->all();
 
-        if (\Yii::$app->user->isGuest) {
+        if (\Yii::$app->user->isGuest && \Yii::$app->errorHandler->exception === null) {
             $cacheDependency = new TagDependency(['tags' => 'widgets']);
             $cache->set($cacheKey, $data, 3600, $cacheDependency);
         }
