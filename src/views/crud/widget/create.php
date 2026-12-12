@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
         ) ?>
     </div>
 </div>
-<?php $this->endBlock('crud-navigation') ?>
+<?php $this->endBlock() ?>
 
 <div class="giiant-crud widget-create">
     <?php $form = ActiveForm::begin(

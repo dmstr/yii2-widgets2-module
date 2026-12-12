@@ -2,3 +2,10 @@
 _artifacts
 tests/vendor
 tests/_output
+
+# Composer
+/vendor/
+composer.lock
+
+# PHPStan
+phpstan.neon

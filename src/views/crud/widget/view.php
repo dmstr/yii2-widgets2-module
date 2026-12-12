@@ -75,7 +75,7 @@ JS
 
     <?php
     $hl = new Highlighter();
-    $r = $hl->highlight("json", $model->default_properties_json, JSON_PRETTY_PRINT);
+    $r = $hl->highlight("json", $model->default_properties_json, true);
     ?>
 
     <?php $this->beginBlock('widget-properties') ?>
@@ -87,7 +87,7 @@ JS
                 'attribute' => 'status',
                 'format' => 'raw',
                 'value' => Html::encode($model->status !== null ? ($model::optsStatus()[$model->status] ?? 'n/a') : 'n/a')
-                    . ($model->getBehavior('translation_meta')->isFallbackTranslation ?
+                    . ($model->getBehavior('translation_meta')->getIsFallbackTranslation() ?
                         ' <span class="label label-warning" title="' . \Yii::t('widgets', 'Uses the same value as the fallback language. Edit and save to override the default.') . '" data-toggle="tooltip" data-placement="top">fallback</span>'
                         : ''),
             ],

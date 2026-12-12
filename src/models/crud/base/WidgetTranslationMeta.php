@@ -5,11 +5,6 @@
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
- *
- * --- VARIABLES ---
- *
- * @var $this \yii\web\View
- * @var $dataProvider \yii\data\ArrayDataProvider
  */
 
 namespace hrzg\widget\models\crud\base;
@@ -17,7 +12,6 @@ namespace hrzg\widget\models\crud\base;
 use bedezign\yii2\audit\AuditTrailBehavior;
 use dmstr\activeRecordPermissions\ActiveRecordAccessTrait;
 use hrzg\widget\models\crud\query\WidgetTranslationMetaQuery;
-use hrzg\widget\models\crud\query\WidgetTranslationQuery;
 use hrzg\widget\models\crud\WidgetContent;
 use Yii;
 use yii\behaviors\TimestampBehavior;
@@ -112,7 +106,7 @@ abstract class WidgetTranslationMeta extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery<WidgetContent>
      */
     public function getWidgetContent()
     {
@@ -121,7 +115,7 @@ abstract class WidgetTranslationMeta extends \yii\db\ActiveRecord
 
     /**
      * @inheritdoc
-     * @return \app\modules\crud\models\query\EventTranslationQuery the active query used by this AR class.
+     * @return WidgetTranslationMetaQuery the active query used by this AR class.
      */
     public static function find()
     {

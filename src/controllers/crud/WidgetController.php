@@ -37,7 +37,10 @@ class WidgetController extends \hrzg\widget\controllers\crud\base\WidgetControll
         $json = \Yii::$app->settings->get('ckeditor.config', 'widgets');
         $ckeditorConfiguration = isset($json->scalar) ? $json->scalar : "{}";
         $script = "window.CKCONFIG = {$ckeditorConfiguration};";
-        \Yii::$app->view->registerJs($script, \yii\web\View::POS_HEAD);
+
+        /** @var \yii\web\View $view */
+        $view = \Yii::$app->view;
+        $view->registerJs($script, \yii\web\View::POS_HEAD);
         return parent::beforeAction($action);
     }
 

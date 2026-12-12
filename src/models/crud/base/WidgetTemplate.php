@@ -11,9 +11,12 @@ use Yii;
  *
  * @property int $id
  * @property string $name
+ * @property string $php_class
  * @property string $json_schema
  * @property string $twig_template
  * @property bool $hide_in_list_selection
+ * @property string|null $created_at
+ * @property string|null $updated_at
  */
 abstract class WidgetTemplate extends \yii\db\ActiveRecord
 {

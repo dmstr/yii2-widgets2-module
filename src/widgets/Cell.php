@@ -15,6 +15,7 @@ use dmstr\modules\backend\interfaces\ContextMenuItemsInterface;
 use hrzg\widget\assets\WidgetAsset;
 use hrzg\widget\models\crud\WidgetContent;
 use hrzg\widget\models\crud\WidgetTemplate;
+use hrzg\widget\Module;
 use rmrevin\yii\fontawesome\AssetBundle;
 use rmrevin\yii\fontawesome\FA;
 use yii\base\Event;
@@ -64,7 +65,7 @@ class Cell extends Widget implements ContextMenuItemsInterface
      * if not set, the module/controller/action route from current context
      * is used as default route
      *
-     * @var
+     * @var string|null
      */
     public $route;
 
@@ -104,11 +105,16 @@ class Cell extends Widget implements ContextMenuItemsInterface
     {
         if (\Yii::$app->user->can('widgets_crud_widget', ['route' => true])) {
             \Yii::$app->trigger('registerMenuItems', new Event(['sender' => $this]));
-            WidgetAsset::register(\Yii::$app->view);
+
+            /** @var \yii\web\View $view */
+            $view = \Yii::$app->view;
+            WidgetAsset::register($view);
         }
 
         if ($this->timezone === null) {
-            $this->timezone = \Yii::$app->getModule($this->moduleName)->timezone;
+            /** @var Module $module */
+            $module = \Yii::$app->getModule($this->moduleName);
+            $this->timezone = $module->timezone;
         }
 
         parent::init();
@@ -366,7 +372,7 @@ class Cell extends Widget implements ContextMenuItemsInterface
 
 
         $icon = $widget->access_domain === WidgetContent::$_all ? FA::_GLOBE : FA::_FLAG_O;
-        $color = $widget->getBehavior('translatable')->isFallbackTranslation ? 'info' : 'default';
+        $color = $widget->getBehavior('translatable')->getIsFallbackTranslation() ? 'info' : 'default';
         $published = $this->checkPublicationStatus($widget);
         $newStatus = (int)!$widget->status;
 
@@ -511,7 +517,10 @@ JS
      */
     private function checkPublicationStatus($widget)
     {
-        if (!\Yii::$app->getModule($this->moduleName)->dateBasedAccessControl) {
+        /** @var Module $module */
+        $module = \Yii::$app->getModule($this->moduleName);
+
+        if (!$module->dateBasedAccessControl) {
             $published = true;
         } else {
             $published =
