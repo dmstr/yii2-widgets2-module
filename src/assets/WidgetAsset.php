@@ -23,28 +23,28 @@ class WidgetAsset extends AssetBundle
     public $sourcePath = __DIR__.'/web';
 
     /**
-     * @var array
+     * {@inheritdoc}
      */
     public $css = [
         'widgets.less'
     ];
 
     /**
-     * @var array
+     * {@inheritdoc}
      */
     public $js = [
         'cell.js'
     ];
 
     /**
-     * @var array $publishOptions
+     * {@inheritdoc}
      */
     public $publishOptions = [
         'forceCopy' => false,
     ];
 
     /**
-     * @var array
+     * {@inheritdoc}
      */
     public $depends = [
         CKEditorAsset::class,

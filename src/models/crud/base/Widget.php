@@ -34,13 +34,18 @@ use yii\db\ActiveRecord;
  * @property string $created_at
  * @property string $updated_at
  * @property string $aliasModel
+ *
+ * @method WidgetContentTranslation getTranslation(string|null $language = null)
  */
 abstract class Widget extends ActiveRecord
 {
     use ActiveRecordAccessTrait;
 
     /**
-     * @inheritdoc
+     * @return array{
+     *     translatable: array{class: class-string<TranslateableBehavior>, ...},
+     *     translation_meta: array{class: class-string<TranslateableBehavior>, ...},
+     * }
      */
     public function behaviors()
     {

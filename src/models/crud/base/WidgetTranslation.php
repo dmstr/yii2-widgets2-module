@@ -5,11 +5,6 @@
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
- *
- * --- VARIABLES ---
- *
- * @var $this \yii\web\View
- * @var $dataProvider \yii\data\ArrayDataProvider
  */
 
 namespace hrzg\widget\models\crud\base;
@@ -148,7 +143,7 @@ abstract class WidgetTranslation extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery<WidgetContent>
      */
     public function getWidgetContent()
     {

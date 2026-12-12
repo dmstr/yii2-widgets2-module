@@ -9,7 +9,6 @@
 
 namespace hrzg\widget\models\crud;
 
-use hrzg\widget\models\crud\base\Widget;
 use hrzg\widget\models\crud\base\WidgetTranslation;
 use JsonSchema\Validator;
 use yii\caching\TagDependency;
@@ -36,7 +35,7 @@ class WidgetContentTranslation extends WidgetTranslation
                 'default_properties_json',
                 function ($attribute) {
 
-                    /** @var Widget $baseWidget */
+                    /** @var WidgetContent $baseWidget */
                     $baseWidget = $this->getWidgetContent()->one();
                     /** @var WidgetTemplate $tmpl */
                     $tmpl = $baseWidget->getTemplate()->one();

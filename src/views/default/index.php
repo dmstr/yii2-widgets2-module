@@ -1,6 +1,8 @@
 <?php
 /**
- * @var \yii\web\View $this
+ * @var \yii\web\View&object{
+ *   context: \hrzg\widget\controllers\DefaultController
+ * } $this
  */
 
 use hrzg\widget\models\crud\search\WidgetTemplate;
@@ -158,5 +160,3 @@ $moduleId = $this->context->module->id;
     </div>
     <?php Box::end(); ?>
 <?php endif; ?>
-
-

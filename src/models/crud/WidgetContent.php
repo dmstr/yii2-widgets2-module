@@ -3,6 +3,7 @@
 namespace hrzg\widget\models\crud;
 
 use hrzg\widget\models\crud\base\Widget as BaseWidget;
+use hrzg\widget\Module;
 use hrzg\widget\widgets\Cell;
 use JsonSchema\Validator;
 use yii\behaviors\TimestampBehavior;
@@ -15,6 +16,8 @@ use yii\helpers\Url;
 /**
  * Class WidgetContent
  * @package hrzg\widget\models\crud
+ *
+ * @property-read WidgetTemplate|null $template
  */
 class WidgetContent extends BaseWidget
 {
@@ -63,7 +66,9 @@ class WidgetContent extends BaseWidget
         parent::init();
 
         if ($this->timezone === null) {
-            $this->timezone = \Yii::$app->getModule($this->module)->timezone;
+            /** @var Module $module */
+            $module = \Yii::$app->getModule($this->module);
+            $this->timezone = $module->timezone;
         }
     }
 

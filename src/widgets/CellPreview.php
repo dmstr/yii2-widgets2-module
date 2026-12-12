@@ -18,7 +18,7 @@ class CellPreview extends Cell
     public $showContainerControls = false;
 
     /**
-     * @return static[]
+     * @return WidgetContent[]
      */
     protected function queryWidgets() {
         return WidgetContent::findAll($this->widget_id);
