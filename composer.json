@@ -13,6 +13,9 @@
       "email": "tobias@diemeisterei.de"
     }
   ],
+  "scripts": {
+    "phpstan": "vendor/bin/phpstan --memory-limit=1G"
+  },
   "require": {
     "yiisoft/yii2": "2.0.*",
     "yiisoft/yii2-twig": "^2.0.4",
@@ -33,9 +36,42 @@
     "justinrainbow/json-schema": "^5.2.0",
     "bower-asset/jquery-cookie": "~1.4.1"
   },
+  "require-dev": {
+    "phpstan/phpstan": "^2.4",
+    "mspirkov/yii2-phpstan": "^0.22.0",
+    "dmstr/yii2-backend-module": "^2.3",
+    "dmstr/yii2-bootstrap": "^0.2.2",
+    "dmstr/yii2-pages-module": "^2.5",
+    "kartik-v/yii2-widget-select2": "^2.2",
+    "2amigos/yii2-selectize-widget": "^1.1",
+    "codemix/yii2-localeurls": "^1.8",
+    "pheme/yii2-settings": "^0.7"
+  },
+  "suggest": {
+    "dmstr/yii2-pages-module": "Moves a widget to the sibling page in the new language when its access domain changes",
+    "codemix/yii2-localeurls": "Provides a urlManager with the \"languages\" property, which WidgetContentTranslation::optsAccessDomain() reads"
+  },
   "autoload": {
     "psr-4": {
       "hrzg\\widget\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://asset-packagist.org"
+    }
+  ],
+  "config": {
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true
+    },
+    "audit": {
+      "ignore": {
+        "PKSA-sd3x-9jwt-jn4s": "ckeditor/ckeditor 4.7.x is the only version 2amigos/yii2-ckeditor-widget can install",
+        "PKSA-4d16-gn5t-2wt7": "ckeditor/ckeditor 4.7.x is the only version 2amigos/yii2-ckeditor-widget can install",
+        "PKSA-hw62-11cy-3pk5": "ckeditor/ckeditor 4.7.x is the only version 2amigos/yii2-ckeditor-widget can install"
+      }
     }
   }
 }
