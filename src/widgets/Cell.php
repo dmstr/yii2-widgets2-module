@@ -64,7 +64,7 @@ class Cell extends Widget implements ContextMenuItemsInterface
      * if not set, the module/controller/action route from current context
      * is used as default route
      *
-     * @var
+     * @var string|null
      */
     public $route;
 

@@ -5,6 +5,7 @@ namespace hrzg\widget\controllers;
 /**
  * Class TestController
  * @package hrzg\widget\controllers
+ * @extends \yii\web\Controller<\hrzg\widget\Module>
  */
 class TestController extends \yii\web\Controller
 {

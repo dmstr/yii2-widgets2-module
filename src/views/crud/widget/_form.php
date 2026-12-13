@@ -1,10 +1,12 @@
 <?php
 /**
- * @var $this \yii\web\View
- * @var $model \hrzg\widget\models\crud\WidgetContent
- * @var $form \yii\widgets\ActiveForm
+ * @var \yii\web\View&object{
+ *   context: \hrzg\widget\controllers\crud\WidgetController
+ * } $this
+ * @var \hrzg\widget\models\crud\WidgetContent $model
+ * @var \yii\widgets\ActiveForm $form
  * @var array $userAuthItems
- * @var object $schema
+ * @var array $schema
  */
 
 use hrzg\widget\Module;
