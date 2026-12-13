@@ -5,7 +5,6 @@
  */
 
 use kdn\yii2\JsonEditor;
-use Highlight\Highlighter;
 use hrzg\widget\Module;
 use insolita\wgadminlte\Box;
 use rmrevin\yii\fontawesome\FA;
@@ -58,11 +57,6 @@ $this->params['breadcrumbs'][] = \Yii::t('widgets', 'View');
 
     <?= $this->blocks['crud-navigation'] ?>
 
-    <?php
-    $hl = new Highlighter();
-    $r = $hl->highlight("json", $model->default_properties_json, JSON_PRETTY_PRINT);
-    ?>
-
     <?= DetailView::widget([
         'options' => ['class' => 'table table-striped detail-view'],
         'model' => $model,
@@ -79,7 +73,7 @@ $this->params['breadcrumbs'][] = \Yii::t('widgets', 'View');
                         ['class' => 'btn btn-primary btn-sm'])
                     .' '.
                     Html::a(
-                        $model->getWidgetContent()->one()->id,
+                        (string)$model->getWidgetContent()->one()->id,
                         ['crud/widget/view', 'id' => $model->widget_content_id])
                     :
                     $model->getWidgetContent()->one()->id,

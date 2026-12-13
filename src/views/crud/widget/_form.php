@@ -17,6 +17,9 @@ use zhuravljov\yii\widgets\DateTimePicker;
 $userAuthItems = $model::getUsersAuthItems();
 $disabled =  (!$model->isNewRecord && !$model->hasPermission('access_update'));
 
+/** @var Module $widgetsModule */
+$widgetsModule = \Yii::$app->controller->module;
+
 // enable bootstrap tooltips
 $this->registerJs(<<<JS
 $(function () {
@@ -143,13 +146,13 @@ JS;
                     <?= $form->field($model, 'status')
                         ->dropDownList($model::optsStatus())
                         ->label($model->getAttributeLabel('status')
-                                . ($model->getBehavior('translation_meta')->isFallbackTranslation ?
+                                . ($model->getBehavior('translation_meta')->getIsFallbackTranslation() ?
                                     ' <span class="label label-warning" title="' . \Yii::t('widgets', 'Uses the same value as the fallback language. Saving this widget will override the default.') . '" data-toggle="tooltip" data-placement="top">fallback</span>'
                                     : '')
                         );
                     ?>
                 </div>
-                <?php if(\Yii::$app->controller->module->dateBasedAccessControl) { ?>
+                <?php if($widgetsModule->dateBasedAccessControl) { ?>
 
                     <?php
                     // sets $startday with the current date by timezone.
@@ -176,7 +179,7 @@ JS;
                                         'format' => 'yyyy-mm-dd hh:ii',
                                         'autoclose' => true,
                                         'todayHighlight' => true,
-                                        'minView' => (\Yii::$app->controller->module->datepickerMinutes) ? 0 : 1,
+                                        'minView' => ($widgetsModule->datepickerMinutes) ? 0 : 1,
                                         'startDate' => $startDate,
                                         'language' => $langCode,
                                     ],
@@ -189,7 +192,7 @@ JS;
                                         'format' => 'yyyy-mm-dd hh:ii',
                                         'autoclose' => true,
                                         'todayHighlight' => true,
-                                        'minView' => (\Yii::$app->controller->module->datepickerMinutes) ? 0 : 1,
+                                        'minView' => ($widgetsModule->datepickerMinutes) ? 0 : 1,
                                         'startDate' => $startDate,
                                         'language' => $langCode,
                                     ],
