@@ -316,7 +316,7 @@ class WidgetContent extends BaseWidget
                     $requestParamName = $mapping['requestParamName'];
                 }
             }
-            if ($route) {
+            if ($route !== null) {
                 return Url::to(
                     [
                         '/' . $route,
