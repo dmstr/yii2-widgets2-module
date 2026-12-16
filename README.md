@@ -34,6 +34,20 @@ docker-compose run phpfpm bash
 setup.sh
 ```
 
+Static analysis
+---
+
+The code is checked with [PHPStan](https://phpstan.org) and the [mspirkov/yii2-phpstan](https://github.com/mspirkov/yii2-phpstan) extension. The dev dependencies need PHP 7.4 or newer.
+
+```bash
+composer install
+composer phpstan
+```
+
+On PHP 7.4, use Composer 2.9 and `composer install --no-security-blocking`. Newer Composer versions refuse to unpack the archives from asset-packagist on PHP < 8.0, and every Twig version that still supports PHP 7.4 is blocked by security advisories.
+
+The configuration is in `phpstan.dist.neon`. For local changes, create `phpstan.neon` (ignored by git) that includes `phpstan.dist.neon`.
+
 Config
 ---
 

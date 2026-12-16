@@ -6,6 +6,8 @@ namespace hrzg\widget\models\crud\query;
  * This is the ActiveQuery class for [[\hrzg\widget\models\crud\WidgetTemplate]].
  *
  * @see \hrzg\widget\models\crud\WidgetTemplate
+ *
+ * @extends \yii\db\ActiveQuery<\hrzg\widget\models\crud\WidgetTemplate>
  */
 class WidgetTemplateQuery extends \yii\db\ActiveQuery
 {

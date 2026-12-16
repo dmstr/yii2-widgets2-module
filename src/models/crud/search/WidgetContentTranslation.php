@@ -14,8 +14,6 @@ class WidgetContentTranslation extends WidgetTranslationModel
 {
     /**
      * {@inheritdoc}
-     *
-     * @return unknown
      */
     public function rules()
     {
@@ -40,8 +38,6 @@ class WidgetContentTranslation extends WidgetTranslationModel
 
     /**
      * {@inheritdoc}
-     *
-     * @return unknown
      */
     public function scenarios()
     {

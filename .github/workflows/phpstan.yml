@@ -1,0 +1,42 @@
+name: PHPStan
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpstan:
+    name: PHPStan (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Composer 2.10 and newer refuse to unpack the archives from asset-packagist on PHP < 8.0,
+          # and every Twig version that still supports PHP 7.4 is blocked by security advisories.
+          - php: '7.4'
+            composer: '2.9'
+            composer-flags: --no-security-blocking
+          - php: '8.5'
+            composer: v2
+            composer-flags: ''
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath
+          tools: composer:${{ matrix.composer }}
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress ${{ matrix.composer-flags }}
+
+      - name: Run PHPStan
+        run: composer phpstan -- --no-progress

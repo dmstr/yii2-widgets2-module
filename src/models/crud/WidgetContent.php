@@ -2,7 +2,9 @@
 
 namespace hrzg\widget\models\crud;
 
+use dosamigos\translateable\TranslateableBehavior;
 use hrzg\widget\models\crud\base\Widget as BaseWidget;
+use hrzg\widget\Module;
 use hrzg\widget\widgets\Cell;
 use JsonSchema\Validator;
 use yii\behaviors\TimestampBehavior;
@@ -15,6 +17,12 @@ use yii\helpers\Url;
 /**
  * Class WidgetContent
  * @package hrzg\widget\models\crud
+ *
+ * @property-read WidgetTemplate|null $template
+ *
+ * @method WidgetContentTranslation getTranslation(string|null $language = null)
+ *     Both "translatable" and "translation_meta" are TranslateableBehavior, and Component::__call() passes the call
+ *     to the first one attached: "translatable" (see behaviors() in the base class), whose relation is "translations".
  */
 class WidgetContent extends BaseWidget
 {
@@ -39,8 +47,12 @@ class WidgetContent extends BaseWidget
     public $module = 'widgets';
 
     /**
-     * @inheritdoc
-     * @return array
+     * @return array{
+     *     translatable: array{class: class-string<TranslateableBehavior>, ...},
+     *     translation_meta: array{class: class-string<TranslateableBehavior>, ...},
+     *     timestamp: array{class: class-string<TimestampBehavior>, ...},
+     *     audit: array{class: class-string<\bedezign\yii2\audit\AuditTrailBehavior>},
+     * }
      */
     public function behaviors()
     {
@@ -63,7 +75,9 @@ class WidgetContent extends BaseWidget
         parent::init();
 
         if ($this->timezone === null) {
-            $this->timezone = \Yii::$app->getModule($this->module)->timezone;
+            /** @var Module $module */
+            $module = \Yii::$app->getModule($this->module);
+            $this->timezone = $module->timezone;
         }
     }
 

@@ -1,0 +1,77 @@
+includes:
+    - vendor/mspirkov/yii2-phpstan/extension.neon
+
+parameters:
+    level: 5
+
+    treatPhpDocTypesAsCertain: false
+
+    paths:
+        - src
+
+    bootstrapFiles:
+        - vendor/yiisoft/yii2/Yii.php
+
+    mspirkovYii2:
+        enableAllRules: false
+        enableValidationRules: true
+        aliases:
+            '@bower': vendor/bower-asset
+        viewPaths:
+            'hrzg\widget\controllers\crud\base': src/views/crud
+        yiiAppTypes:
+            -
+                paths:
+                    - src/commands
+                type: yii\console\Application
+                nullable: false
+            -
+                paths:
+                    - src/controllers
+                    - src/views
+                    - src/widgets
+                type: yii\web\Application
+                nullable: false
+        modelAttributeLabelsValidation:
+            skippedClasses:
+                # label of the virtual attribute declared in hrzg\widget\models\crud\WidgetContent
+                -
+                    class: hrzg\widget\models\crud\base\Widget
+                    attributes:
+                        - name_id
+        applicationConfigs:
+            -
+                paths:
+                    - src
+                files:
+                    - tools/phpstan/config.php
+
+    # Entries with "reportUnmatched: false" depend on PHPDoc types in other packages. There is no lock file,
+    # so a fix released in such a package must not break the analysis. Remove the entry once the fix is out.
+    ignoreErrors:
+        # The type needs to be corrected in the package "dmstr/yii2-active-record-permissions"
+        -
+            message: '#^Parameter \#1 \$action of method hrzg\\widget\\models\\crud\\base\\(Widget|WidgetTranslation)\:\:hasPermission\(\) expects null, string given\.$#'
+            identifier: argument.type
+            reportUnmatched: false
+        # Tree::sibling() documents $sourceId as an integer and looks the page up with findOne(). We pass
+        # $model->request_param, a string column that can also be empty. Whether the fix belongs in
+        # "dmstr/yii2-pages-module" (a wider PHPDoc type) or here (a cast and an empty check) is still open.
+        -
+            message: '#^Parameter \#2 \$sourceId of method dmstr\\modules\\pages\\models\\Tree\:\:sibling\(\) expects int\|null, string given\.$#'
+            identifier: argument.type
+            reportUnmatched: false
+        # The type needs to be corrected in the package "pheme/yii2-settings"
+        -
+            message: '#^Parameter \#(3 \$section|4 \$type) of method pheme\\settings\\components\\Settings\:\:set\(\) expects null, string given\.$#'
+            identifier: argument.type
+            reportUnmatched: false
+        # The type needs to be corrected in the package "pheme/yii2-settings"
+        -
+            message: '#^Parameter \#3 \$default of method pheme\\settings\\components\\Settings\:\:get\(\) expects string\|null, array given\.$#'
+            identifier: argument.type
+            reportUnmatched: false
+        # Public trait that is not used inside the package
+        -
+            identifier: trait.unused
+            path: src/traits/ActiveRecordDbConnectionTrait.php
