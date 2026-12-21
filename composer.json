@@ -37,7 +37,7 @@
   },
   "require-dev": {
     "phpstan/phpstan": "^2.4",
-    "mspirkov/yii2-phpstan": "^0.22.0",
+    "mspirkov/yii2-phpstan": "^1.0",
     "dmstr/yii2-backend-module": "^2.3",
     "dmstr/yii2-bootstrap": "^0.2.2",
     "dmstr/yii2-pages-module": "^2.5",
